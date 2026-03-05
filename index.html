@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensorika — Bitiruvchilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050810;
+  --surface: #0c1120;
+  --surface2: #111827;
+  --accent: #3b82f6;
+  --accent2: #06b6d4;
+  --accent3: #8b5cf6;
+  --gold: #f59e0b;
+  --text: #f1f5f9;
+  --muted: #64748b;
+  --border: rgba(255,255,255,0.07);
+  --glow: rgba(59,130,246,0.15);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── ANIMATED GRID BG ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(59,130,246,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(139,92,246,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 68px;
+  background: rgba(5,8,16,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 18px;
+}
+.nav-logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #fff, #94a3b8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-outline {
+  padding: 7px 18px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.btn-primary {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary:hover { background: #2563eb; box-shadow: 0 0 20px rgba(59,130,246,0.4); }
+
+/* ─── HERO SECTION ─── */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 80px 60px 60px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+  letter-spacing: 0.5px;
+}
+.hero-breadcrumb span { color: var(--accent); }
+.hero-breadcrumb svg { width: 12px; opacity: 0.4; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.25);
+  border-radius: 100px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent2);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 16px;
+}
+.hero-title .accent-word {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+/* stats row */
+.stats-row {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #94a3b8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ─── FILTERS ─── */
+.filters-bar {
+  position: relative;
+  z-index: 1;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 60px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chip {
+  padding: 7px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.chip:hover { border-color: var(--accent); color: var(--text); }
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(59,130,246,0.3);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 16px;
+  transition: border-color 0.2s;
+}
+.search-box:focus-within { border-color: var(--accent); }
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  width: 200px;
+}
+.search-box input::placeholder { color: var(--muted); }
+.search-box svg { color: var(--muted); flex-shrink: 0; }
+
+/* ─── CARDS GRID ─── */
+.cards-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 60px 80px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  animation: cardIn 0.5s ease both;
+}
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.15s; }
+.card:nth-child(4) { animation-delay: 0.20s; }
+.card:nth-child(5) { animation-delay: 0.25s; }
+.card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(59,130,246,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(59,130,246,0.1);
+}
+
+/* card top banner */
+.card-banner {
+  height: 80px;
+  position: relative;
+  overflow: hidden;
+}
+.card-banner-bg {
+  position: absolute;
+  inset: 0;
+}
+.card-banner-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.course-label {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.85);
+}
+.card-num {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.2);
+}
+
+/* card body */
+.card-body {
+  padding: 0 20px 20px;
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+
+.card-avatar-wrap {
+  flex-shrink: 0;
+  margin-top: -28px;
+  position: relative;
+}
+.card-avatar {
+  width: 72px; height: 72px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 3px solid var(--surface);
+  background: var(--surface2);
+  display: block;
+}
+.avatar-placeholder {
+  width: 72px; height: 72px;
+  border-radius: 14px;
+  border: 3px solid var(--surface);
+  display: grid; place-items: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+}
+.card-status {
+  position: absolute;
+  bottom: -2px; right: -2px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid var(--surface);
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.card-group {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+.tag-fe { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.2); }
+.tag-be { background: rgba(139,92,246,0.12); color: #a78bfa; border: 1px solid rgba(139,92,246,0.2); }
+.tag-ds { background: rgba(6,182,212,0.12); color: #22d3ee; border: 1px solid rgba(6,182,212,0.2); }
+.tag-mob { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
+.tag-ui { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  transition: gap 0.2s;
+  letter-spacing: 0.3px;
+}
+.card-link:hover { gap: 10px; }
+.card-link svg { width: 14px; }
+
+/* ─── SECTION DIVIDER ─── */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.section-label-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.section-label-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-label-count {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 2px 10px;
+  letter-spacing: 1px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 50px 24px 40px; }
+  .filters-bar { padding: 0 24px 30px; }
+  .cards-section { padding: 0 24px 60px; }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── GRADIENT VARIANTS per card ─── */
+.grad-1 { background: linear-gradient(135deg, #1e3a5f 0%, #0c1120 100%); }
+.grad-2 { background: linear-gradient(135deg, #2d1b69 0%, #0c1120 100%); }
+.grad-3 { background: linear-gradient(135deg, #0c3a2d 0%, #0c1120 100%); }
+.grad-4 { background: linear-gradient(135deg, #3d1a00 0%, #0c1120 100%); }
+.grad-5 { background: linear-gradient(135deg, #1a0c3d 0%, #0c1120 100%); }
+.grad-6 { background: linear-gradient(135deg, #1f2937 0%, #0c1120 100%); }
+
+/* Shimmer hover effect */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.card { position: relative; }
+.card:hover::after { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">🧠</div>
+    <span class="nav-logo-text">SENSORIKA</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Bosh Sahifa</a></li>
+    <li><a href="#">Kurslar</a></li>
+    <li><a href="#">Neyrotarmoqlar</a></li>
+    <li><a href="#">Kasblar</a></li>
+    <li><a href="#" class="active">Bitiruvchilar</a></li>
+    <li><a href="#">Menyu</a></li>
+    <li><a href="#">Filiallar</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline">🌙</button>
+    <button class="btn-primary">Kirish</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-breadcrumb">
+    <span>Sensorika</span>
+    <svg viewBox="0 0 16 16" fill="none"><path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Bitiruvchilar
+  </div>
+  <div class="hero-tag">Bitiruvchilar bazasi</div>
+  <h1 class="hero-title">
+    Kelajak <span class="accent-word">mutaxassislari</span><br>shu yerdan boshlandi
+  </h1>
+  <p class="hero-desc">
+    Sensorika IT o'quv markazining eng yaxshi bitiruvchilari — haqiqiy loyihalar yaratgan, real tajriba orttirgan dasturchilar.
+  </p>
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num">1,240+</div>
+      <div class="stat-label">Bitiruvchi</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">94%</div>
+      <div class="stat-label">Ishga joylashdi</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Guruhlar</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Yo'nalish</div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters-bar">
+  <div class="filter-chips">
+    <button class="chip active">Barchasi</button>
+    <button class="chip">Front-End</button>
+    <button class="chip">Back-End</button>
+    <button class="chip">Mobile</button>
+    <button class="chip">UI/UX</button>
+    <button class="chip">Data Science</button>
+  </div>
+  <div class="search-box">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Ism yoki guruh bo'yicha qidirish...">
+  </div>
+</div>
+
+<!-- CARDS -->
+<div class="cards-section">
+
+  <div class="section-label">
+    <span class="section-label-text">Front-End 54-guruh</span>
+    <div class="section-label-line"></div>
+    <span class="section-label-count">4 ta</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-banner">
+        <div class="card-banner-bg grad-1"></div>
+        <div class="card-banner-pattern"></div>
+        <span class="course-label">Front-End dasturlash</span>
+        <span class="card-num">#FE54-01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar-wrap">
+          <div class="avatar-placeholder grad-1">D</div>
+          <div class="card-status"></div>
+        </div>
+        <div class="card-info">
+          <div class="card-group">FRONT-END 54 · Bitiruvchi</div>
+          <div class="card-name">Raxmonova Diyora<br>Nodir Qizi</div>
+          <div class="card-tags">
+            <span class="tag tag-fe">React</span>
+            <span class="tag tag-fe">CSS</span>
+          </div>
+          <a class="card-link" href="#">
+            O'quvchi haqida
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-banner">
+        <div class="card-banner-bg grad-2"></div>
+        <div class="card-banner-pattern"></div>
+        <span class="course-label">Front-End dasturlash</span>
+        <span class="card-num">#FE54-02</span>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar-wrap">
+          <div class="avatar-placeholder grad-2">E</div>
+          <div class="card-status"></div>
+        </div>
+        <div class="card-info">
+          <div class="card-group">FRONT-END 54 · Bitiruvchi</div>
+          <div class="card-name">Mavlyanov Elnur<br>Sherzod O'g'li</div>
+          <div class="card-tags">
+            <span class="tag tag-fe">JavaScript</span>
+            <span class="tag tag-fe">Vue</span>
+          </div>
+          <a class="card-link" href="#">
+            O'quvchi haqida
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-banner">
+        <div class="card-banner-bg grad-3"></div>
+        <div class="card-banner-pattern"></div>
+        <span class="course-label">Front-End dasturlash</span>
+        <span class="card-num">#FE54-03</span>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar-wrap">
+          <div class="avatar-placeholder grad-3">S</div>
+          <div class="card-status"></div>
+        </div>
+        <div class="card-info">
+          <div class="card-group">FRONT-END 54 · Bitiruvchi</div>
+          <div class="card-name">Latipova Sitora<br>Akbarjon Qizi</div>
+          <div class="card-tags">
+            <span class="tag tag-fe">React</span>
+            <span class="tag tag-ui">Figma</span>
+          </div>
+          <a class="card-link" href="#">
+            O'quvchi haqida
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-banner">
+        <div class="card-banner-bg grad-4"></div>
+        <div class="card-banner-pattern"></div>
+        <span class="course-label">Front-End dasturlash</span>
+        <span class="card-num">#FE54-04</span>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar-wrap">
+          <div class="avatar-placeholder grad-4">Y</div>
+          <div class="card-status"></div>
+        </div>
+        <div class="card-info">
+          <div class="card-group">FRONT-END 54 · Bitiruvchi</div>
+          <div class="card-name">Yangi Talaba<br>Ismi</div>
+          <div class="card-tags">
+            <span class="tag tag-fe">HTML</span>
+            <span class="tag tag-fe">CSS</span>
+          </div>
+          <a class="card-link" href="#">
+            O'quvchi haqida
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 — Back-End -->
+    <div class="card">
+      <div class="card-banner">
+        <div class="card-banner-bg grad-5"></div>
+        <div class="card-banner-pattern"></div>
+        <span class="course-label">Back-End dasturlash</span>
+        <span class="card-num">#BE32-01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar-wrap">
+          <div class="avatar-placeholder grad-5">A</div>
+          <div class="card-status"></div>
+        </div>
+        <div class="card-info">
+          <div class="card-group">BACK-END 32 · Bitiruvchi</div>
+          <div class="card-name">Aliyev Sardor<br>Bekzod O'g'li</div>
+          <div class="card-tags">
+            <span class="tag tag-be">Python</span>
+            <span class="tag tag-be">Django</span>
+          </div>
+          <a class="card-link" href="#">
+            O'quvchi haqida
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 — Mobile -->
+    <div class="card">
+      <div class="card-banner">
+        <div class="card-banner-bg grad-6"></div>
+        <div class="card-banner-pattern"></div>
+        <span class="course-label">Mobile dasturlash</span>
+        <span class="card-num">#MOB18-01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-avatar-wrap">
+          <div class="avatar-placeholder grad-6">N</div>
+          <div class="card-status"></div>
+        </div>
+        <div class="card-info">
+          <div class="card-group">MOBILE 18 · Bitiruvchi</div>
+          <div class="card-name">Nazarova Nilufar<br>Hamid Qizi</div>
+          <div class="card-tags">
+            <span class="tag tag-mob">Flutter</span>
+            <span class="tag tag-mob">Dart</span>
+          </div>
+          <a class="card-link" href="#">
+            O'quvchi haqida
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Filter chips
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Card hover 3D tilt
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-6px) rotateX(${-y*6}deg) rotateY(${x*6}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+</body>
+</html>
